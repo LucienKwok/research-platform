@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方法与指标 · 研途</title><style>body{max-width:850px;margin:auto;padding:24px;background:#f8f8f1;color:#203c35;font:16px/1.8 system-ui}a{color:#176b56}input{font:inherit;width:95%;padding:12px;border:1px solid #cbd9cf;border-radius:8px}article{background:white;border:1px solid #dae4d8;border-radius:12px;padding:18px 24px;margin:16px 0}h1,h2{font-family:serif}h2{margin:0}small{color:#657b70}</style>
+<a href="index.html">← 返回首页</a><h1>方法与统计指标</h1><p>输入你遇到的词语，了解它的作用和使用场景。</p><input id="search" placeholder="搜索 p 值、回归、访谈……"><div id="list">
+<article><h2>Cronbach's α</h2><p>常用于考察一组题项的内部一致性。例如一组题目是否较一致地反映学习满意度。系数受到题目数量及相关程度影响，较高的 α 本身不能证明量表有效或只有一个维度。</p><a href="https://stats.oarc.ucla.edu/spss/faq/what-does-cronbachs-alpha-mean/">UCLA 的解释 ↗</a></article>
+<article><h2>p 值</h2><p>在原假设及模型假设成立时，观察到当前结果或更极端结果的概率。它不表示原假设为真的概率，也不能单独衡量效果大小。</p></article>
+<article><h2>t 值</h2><p>在回归中，t 值通常是系数估计值与假设值之差除以标准误。研究者用它检验系数是否与假设值存在统计差异。</p></article>
+<article><h2>R² 与调整后 R²</h2><p>R² 表示模型对样本中结果变量差异的解释比例。调整后 R² 考虑样本量和自变量数量，有助于比较基于同一批样本的模型。</p><a href="lesson.html">进入互动练习 →</a></article>
+<article><h2>解释结构模型 ISM</h2><p>将多个因素之间的关系整理成层次结构。研究者先确定因素及其关系，再构建邻接矩阵、可达矩阵并进行层级划分。结果依赖关系判断和数据来源。</p><a href="https://zdjy.cbpt.cnki.net/portal/journal/portal/client/paper/e554a0ff19be1bcadabc8e4997633a23">在线学习领域论文 ↗</a></article>
+<article><h2>扎根理论与访谈</h2><p>扎根理论可以从系统收集的资料中逐步形成概念和理论。访谈是一种资料收集方式，访谈资料也可以用主题分析等其他方法处理。</p></article>
+<article><h2>多元线性回归</h2><p>用多个解释变量分析结果变量的差异。模型中的系数通常表示在其他变量保持不变时的条件关联，是否能解释为因果效应取决于研究设计。</p><a href="lesson.html">学习阅读回归表 →</a></article>
+</div><p id="empty" hidden>暂未收录这个词，请换个关键词。</p><script>const i=document.querySelector('#search'),a=[...document.querySelectorAll('article')];i.oninput=()=>{const q=i.value.trim().toLowerCase();a.forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q));document.querySelector('#empty').hidden=a.some(x=>!x.hidden)}</script></html>
