@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多加几个变量，模型就更好吗？｜研读手记</title>
+<style>
+:root{--ink:#183a33;--teal:#146755;--paper:#fbfaf5;--muted:#536860;--line:#d8dfd7;--pale:#e5f0e8;--rust:#a64b26;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main,header,footer{max-width:890px;margin:auto;padding:0 30px}header{padding-top:24px}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header div{border-bottom:1px solid var(--ink);padding-bottom:17px}header strong{display:flex;align-items:center;gap:10px;font:700 23px var(--serif);letter-spacing:.12em}small,.muted,footer{font-size:14px;color:var(--muted)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.35}h1{font-size:clamp(30px,5vw,45px);margin:10px 0 14px}h2{font-size:clamp(22px,3vw,28px);margin:5px 0 11px}h3{font-size:17px;line-height:1.6;margin:18px 0 12px}.lead{padding:33px 0 23px}.k{color:var(--rust);font-size:14px;letter-spacing:.07em;font-weight:700}nav{display:flex;border-bottom:1px solid var(--line);gap:10px}button,a,summary{font:inherit;cursor:pointer}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}button{background:none;border:0;color:var(--ink)}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #cc6825;outline-offset:3px}nav button{padding:10px 15px 12px;border-bottom:3px solid transparent;color:var(--muted);margin-bottom:-1px}nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal);font-weight:700}section{padding:27px 0}section[hidden]{display:none}article{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px 25px;margin:18px 0 16px}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}caption{text-align:left;padding-bottom:12px;font-size:14px;color:var(--muted)}th,td{padding:9px 12px;text-align:center;border-bottom:1px solid var(--line);width:29%}th:first-child,td:first-child{text-align:left;padding-left:0;width:42%}th{font-weight:600;background:transparent}td:last-child,th:last-child{background:var(--pale);color:#124f3d}td span{color:var(--muted)}.sub{display:block;margin-top:12px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button,.light{background:white;padding:12px 16px;border:1px solid #bdcdc3;border-radius:9px;text-align:left}.options button:hover,.light:hover{border-color:var(--teal)}.options button b{margin-right:8px;color:var(--teal)}button[aria-pressed=true].choice{background:var(--pale);border-color:var(--teal)}.msg{border-left:3px solid var(--teal);background:var(--pale);padding:14px 17px;margin-top:15px}.msg.try{background:#fcf0e3;border-color:var(--rust)}.cta{color:#fff;background:var(--teal);font-weight:600;padding:11px 18px;border-radius:9px}.cta:hover{background:#124a3c}.actions{margin-top:22px}.actions a{font-size:14px}.note{background:#f3eee2;border-radius:6px;padding:13px 17px;margin-top:16px;font-size:15px}details{padding:12px 0;border-bottom:1px solid var(--line)}summary{font-weight:650;color:var(--teal)}details p{font-size:15px;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#133c35;color:#f4f9f6;font:14px/1.65 ui-monospace,Menlo,monospace;border-radius:8px;padding:16px}.rail{height:8px;background:#ebeeeb;border-radius:5px;margin:4px 0 8px;display:flex;overflow:hidden}.rail i{display:block;background:var(--teal);border-radius:5px;transition:width .25s}.rail.ref i{background:#9caea6}.plots{display:grid;grid-template-columns:1fr 1fr;gap:28px}.plots h3{margin:0 0 10px}.plots .row{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.35}.plots b{font-size:17px}.delta{font-size:14px;color:var(--teal);font-weight:600}.delta.down{color:var(--rust)}label{display:block;font-weight:600;margin:17px 0 6px}textarea{width:100%;padding:12px 14px;background:#fff;resize:vertical;font:inherit;min-height:84px;border:1px solid #b7c8c1;border-radius:7px;color:var(--ink)}footer{padding-bottom:35px}footer div{border-top:1px solid var(--line);padding-top:16px}footer a{display:inline-block;margin-right:16px}#status{margin-top:10px}svg{display:block}
+@media(max-width:620px){header,main,footer{padding-left:17px;padding-right:17px}header{padding-top:15px}header strong{font-size:20px}header small{font-size:12px}.lead{padding:24px 0 14px}.options,.plots{grid-template-columns:1fr;gap:9px}nav{gap:0;justify-content:space-between}nav button{padding:9px 2px;font-size:14px}section{padding-top:20px}article{padding:14px;margin:13px 0}th,td{padding:7px 4px;font-size:14px}body{font-size:15px}.actions{gap:16px}.plots{gap:16px}h1{font-size:28px}.row.actions>.cta{margin-left:auto}}
+@media print{header,main,footer{max-width:100%}nav,.actions,button{display:none}section[hidden],section{display:block;break-before:page}#p0{break-before:auto}textarea{border:0;min-height:95px}details{break-inside:avoid}}
+</style>
+<header><div><strong><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M2 5Q11 4 17 9V32Q10 27 2 28ZM34 5Q25 4 19 9V32Q26 27 34 28Z" fill="#146755"/><path d="M25 2H31V18L28 15L25 18Z" fill="#d68e4d"/></svg>研读手记</strong><small>我卡在这里　/　读回归表</small></div></header>
+<main>
+<div class="lead"><div class="k">在线学习研究　·　约 5 分钟</div>
+<h1>多加几个变量，模型就更好吗？</h1><p class="muted">从论文里相邻的两列开始，学会判断一组新变量多解释了多少差异。</p></div>
+<nav aria-label="学习步骤"><button aria-pressed="true" data-step="0">01　看原表</button><button aria-pressed="false" data-step="1">02　换个变量</button><button aria-pressed="false" data-step="2">03　试着讲清楚</button></nav>
+<section id="p0">
+<h2>为什么同一篇论文要放六个模型？</h2>
+<p>陈武元、贾文军研究大学生的在线学习体验。作者逐步加入不同因素，让读者能看出每一步多解释了多少。先只看表 5 的最后两列。</p>
+<article><table><caption>《大学生在线学习体验的影响因素探究》表 5 选读</caption>
+<thead><tr><th>比较项</th><th>模型 5</th><th>模型 6</th></tr></thead>
+<tbody><tr><td>此前的变量</td><td>保留</td><td>保留</td></tr><tr><td>网络提交作业</td><td><span>未加入</span></td><td>加入</td></tr><tr><td>教师反馈作业</td><td><span>未加入</span></td><td>加入</td></tr><tr><td>R²</td><td>0.750</td><td><b>0.755</b></td></tr><tr><td>调整后 R²</td><td>0.750</td><td>0.755</td></tr></tbody></table>
+<small class="sub">按原表重排。两项指标在原表中保留三位小数，显示相同不代表精确值相同。</small></article>
+<h3>组会上有人追问，这两列能说明什么？</h3>
+<div class="options" id="q1"><button class="choice" aria-pressed="false"><b>A</b> 教师反馈让学生的体验提高了 0.5%。</button><button class="choice" aria-pressed="false"><b>B</b> 两项合计让模型多解释了 0.5 个百分点的体验差异。</button></div>
+<div id="ans1" class="msg" role="status" hidden></div>
+<details><summary>先看提示 · R² 是什么？</summary><p>在这里，R² 表示模型能解释样本中多少比例的在线学习体验得分差异。0.750 表示 75%。先算两列之差，再回头看模型 6 同时增加了几项。</p></details>
+<div class="row actions"><a href="https://xbjk.ecnu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=9355#page=7" target="_blank" rel="noopener">对照原文第 48 页表 5 ↗</a><button class="cta" data-step="1">试着换个变量　›</button></div>
+</section>
+<section id="p1" hidden>
+<h2>把抽签号码放进模型，会怎样？</h2>
+<p>假设有 36 位同学给网课体验打分。基础模型只用「讲解清晰度」来解释体验得分。试试再加一项，看两种 R² 会不会一起上升。</p>
+<p class="note">图中增减按显示值计算。以下为模拟数据，和上页论文的原始问卷无关。每次用同一批学生，基础模型保持不变。</p>
+<h3>选一个变量加入基础模型</h3>
+<div class="options" id="switch"><button class="choice" aria-pressed="false">加入随机抽签号</button><button class="choice" aria-pressed="false">加入同伴互助评分</button></div>
+<article><div class="plots" id="plots"></div><p class="muted" id="insight" aria-live="polite"></p></article>
+<details><summary>为什么 R² 上升，调整后 R² 却可能下降？</summary>
+<p>对同一批样本、同一结果变量，用带截距的普通最小二乘回归，只添加变量时，原来的解仍可通过让新系数等于 0 得到。因此样本内 R² 不会下降。即使抽签号也可能刚好和样本中的差异有一点关系。</p>
+<p>调整后 R² 会考虑样本量和变量数量。如果新变量带来的改善太小，调整后的数值就会下降。选变量还要看研究问题和理论依据。要判断预测表现，得再用没参与拟合的数据检验。</p>
+<p>本例公式为 1 − (1 − R²) × (n − 1) / (n − k − 1)。n 为 36，k 是不含截距的解释变量个数，基础模型为 1，加一项后为 2。</p></details>
+<details><summary>用 R 算一遍 · 含练习数据</summary>
+<p>下载 CSV，打开 R 或 RStudio，运行下面的代码并选择刚下载的文件。观察输出末尾的 Multiple R-squared 和 Adjusted R-squared。</p>
+<pre id="rSample">d &lt;- read.csv(file.choose())
+base &lt;- lm(experience ~ clarity, data = d)
+lottery &lt;- update(base, . ~ . + draw)
+peer &lt;- update(base, . ~ . + help)
+summary(base)
+summary(lottery)
+summary(peer)</pre>
+<p>experience 是体验评分（1 至 10），clarity 和 help 分别代表清晰度和同伴互助评分（1 至 5），draw 为随机抽签号。</p>
+<div class="row actions"><button class="light" id="csv">下载模拟数据 CSV</button><button class="light" id="rcode">下载 R 脚本</button></div></details>
+<div class="row actions"><button class="light" data-step="0">‹　回看原表</button><button class="cta" data-step="2">试着讲清楚　›</button></div>
+</section>
+<section id="p2" hidden>
+<h2>换一篇研究，你会怎么判断？</h2>
+<p>课堂练习情境。研究校园食堂满意度时，模型先放入菜品口味，再一起加入排队时间和座位数量。两次用的是同一批学生的评分。</p>
+<article><table><caption>模拟回归结果 · 50 份问卷</caption><thead><tr><th>指标</th><th>模型 1</th><th>模型 2</th></tr></thead><tbody><tr><td>R²</td><td>0.400</td><td>0.420</td></tr><tr><td>调整后 R²</td><td>0.388</td><td>0.382</td></tr></tbody></table></article>
+<h3>哪一句可以放进组会汇报？</h3>
+<div class="options" id="q2"><button class="choice" aria-pressed="false"><b>A</b> 样本内多解释了 2 个百分点的差异，但调整后 R² 略降。</button><button class="choice" aria-pressed="false"><b>B</b> 排队时间使满意度下降了 2%，所以应该增设窗口。</button></div>
+<div id="ans2" role="status" class="msg" hidden></div>
+<h3>留给自己的一张组会卡</h3><p class="muted">用自己的话写。内容仅保留在当前页面，关掉前可下载。</p>
+<label for="own">如果导师问「为什么不能只看最后一列」，你怎么答？</label>
+<textarea id="own" placeholder="我会比较模型……和……，因为……"></textarea>
+<label for="next">回到自己的课题，接下来先检查什么？</label>
+<textarea id="next" placeholder="例如，我想知道同伴互助多解释了多少差异。我得先检查两次回归的样本是否一致。"></textarea>
+<div class="row actions"><button class="light" data-step="1">‹　再试一次</button><button class="cta" id="save">下载我的组会卡</button></div><p id="status" role="status" class="muted"></p>
+<details><summary>换一种问法 · 接下来读哪篇？</summary><p>想知道学习者为什么中途退出？读 <a href="https://link.springer.com/article/10.1007/s12528-016-9127-8" target="_blank" rel="noopener">Eriksson 等的访谈研究</a>。从结果里选一段受访者的话，试着归纳原因，再与作者的分类对照。</p><p>想梳理持续学习的因素怎样相互联系？读 <a href="https://zdjy.cbpt.cnki.net/portal/journal/portal/client/paper/e554a0ff19be1bcadabc8e4997633a23" target="_blank" rel="noopener">张静、王欢的 ISM 研究</a>。重点看作者怎样把因素间的关系整理成层次。链接为期刊摘要页。</p></details>
+</section>
+<footer style="padding-left:0;padding-right:0"><div>原文与延伸阅读<br><a href="https://doi.org/10.16382/j.cnki.1000-5560.2020.07.003" target="_blank" rel="noopener">陈武元、贾文军，2020</a><a href="https://online.stat.psu.edu/stat462/node/131/" target="_blank" rel="noopener">宾州州立大学 · 多元回归</a><a href="https://stats.oarc.ucla.edu/spss/output/regression-analysis/" target="_blank" rel="noopener">UCLA · 读 SPSS 输出</a></div></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id), csv=`experience,clarity,help,draw
+9,4,5,30
+6,2,1,29
+4.9,2,3,21
+6,4,1,17
+2,1,3,26
+5.4,1,2,20
+5.1,4,3,24
+9.5,4,5,31
+5.6,3,5,15
+8.8,5,3,27
+8.3,5,2,16
+8.2,3,5,13
+2.5,1,4,11
+7.3,3,2,14
+5.8,2,4,10
+3.3,2,1,25
+8.4,5,2,33
+5.2,2,3,12
+3.8,2,1,8
+9.5,5,5,7
+7.2,2,5,18
+6.9,3,5,1
+10,4,5,22
+7.6,2,4,32
+6.4,2,3,9
+5.8,4,1,4
+8.6,4,2,2
+5.7,1,4,36
+7.5,2,5,35
+7.8,4,4,28
+7.3,2,5,6
+4.2,4,2,19
+10,4,5,34
+5.4,1,3,5
+7.2,5,3,23
+6,2,4,3
+`;
+function bind(id,action){
+ let buttons=[...get(id).querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));action(i)})
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+ let n=Number(b.dataset.step);
+ document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==n);
+ document.querySelectorAll('nav button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===n)));
+ document.querySelector('nav').scrollIntoView({block:'start'});
+ const title=get('p'+n).querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true})
+})
+function quiz(id,answer,yes,no){bind('q'+id,i=>{const box=get('ans'+id);box.hidden=false;box.className='msg'+(i===answer?'':' try');box.textContent=i===answer?yes:no})}
+quiz(1,1,'答对了。75.5% 减去 75.0%，相差 0.5 个百分点。两项同时进入模型，单靠这两列无法把新增的解释量归给教师反馈，也无法据此推出因果关系。','再看一眼。模型 6 一起加了两项。R² 衡量模型解释了多少得分差异，不能用它表示学生平均提高了多少。');
+quiz(2,0,'答对了。R² 从 40% 变为 42%，而调整后 R² 变小。接下来还要考虑为什么加入这两个变量。','想想排队时间那一行。表中没有列出它的回归系数，甚至无法判断它和满意度关联的方向。再选一次。');
+const values=[ [0.409932023677917,0.392577083197856],[0.424489305469488,0.389609869437336],[0.619098978727374,0.596014068347215] ];
+function plot(index){
+ let lines='';
+ ['R²','调整后 R²'].forEach((name,j)=>{
+   const a=values[0][j],b=values[index][j],d=b-a;
+   const bar=(title,v,style)=>'<div class="row">'+title+'<b>'+v.toFixed(3)+'</b></div><div class="rail '+style+'"><i style="width:'+v*100+'%"></i></div>';
+   lines+='<div><h3>'+name+'</h3>'+bar('基础模型',a,'ref')+(index?bar(index===1?'加抽签号':'加互助评分',b,'')+'<div class="delta '+(d<0?'down':'')+'">'+(d<0?'下降 ':'上升 ')+Math.abs(Number(b.toFixed(3))-Number(a.toFixed(3))).toFixed(3)+'</div>':'')+'</div>'
+ });
+ get('plots').innerHTML=lines;
+ get('insight').style.marginTop='12px';
+ get('insight').textContent=['先试抽签号。你猜，它会让 R² 变小吗？','连随机抽签号也让 R² 略升，但调整后 R² 降了。试着换成同伴互助评分，观察方向。','这次两项都上升了。同伴互助评分在这组模拟数据里提供了更多信息。换一批学生，结果还可能变化。'][index]
+}
+bind('switch',i=>plot(i+1));plot(0)
+function download(name,content,type='text/plain'){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+get('csv').onclick=()=>download('class.csv',csv,'text/csv');
+get('rcode').onclick=()=>download('compare.R',get('rSample').textContent+'\n');
+get('save').onclick=()=>{const a=get('own').value.trim(),b=get('next').value.trim();if(!a||!b){get('status').textContent='先写好上面两个回答，再带走自己的组会卡。';get(!a?'own':'next').focus();return}download('我的组会卡.txt','研读手记　比较回归模型\n陈武元、贾文军（2020）《大学生在线学习体验的影响因素探究》表 5\nhttps://doi.org/10.16382/j.cnki.1000-5560.2020.07.003\n\n为什么不能只看最后一列？\n'+a+'\n\n我的下一步\n'+b+'\n');get('status').textContent='已发起下载，请在浏览器下载记录里查看。'}
+</script>
+</html>
